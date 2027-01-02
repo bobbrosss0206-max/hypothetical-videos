@@ -1,12 +1,4 @@
-// dir 1 faces right; origin is the ground under the middle of the snail
-function snail(x,y,s,o,t){at(x,y,s,()=>{g.scale(o.dir||1,1);const b=o.col||'#b9d86a',w=Math.sin(t*6)*5;
- P(b,9,-150-w,0,-120,-34,60,-40,92,-120,140,-130,165,-95,150,-20,135+w,0);
- for(const e of[104,142]){const ty=-196+Math.sin(t*3+e)*4;S(20,K,e,-118,e+6,ty);S(9,b,e,-118,e+6,ty);C(e+6,ty-8,22,'#fff',7);C(e+12,ty-7,o.eyes=='wide'?6:9,K);if(o.evil)S(9,K,e-18,ty-34+(e>120?0:0),e+28,ty-20)}
- g.lineWidth=7;g.strokeStyle=K;g.beginPath();if(o.sad)g.arc(140,-48,13,Math.PI+.3,-.3);else g.arc(138,-68,14,.2,2.6);g.stroke();
- C(-28,-98,88,o.shell||'#d9793f',9);g.lineWidth=12;g.strokeStyle=K;g.beginPath();for(let a=0;a<14;a+=.2){const r=6+a*4.6;g[a?'lineTo':'moveTo'](-28+Math.cos(a)*r,-98+Math.sin(a)*r)}g.stroke()})}
 const S2={col:'#9fd0e8',shell:'#a06be0'},HIM={shirt:'#f5b83d',hair:'#5a3422',skin:'#d79a6f',beard:1},OLD={...ME,beard:1},KEV={shirt:'#2f3450',pants:'#22263d',hair:'#1f1a2b',skin:'#a86e4a',tie:1};
-const heart=(x,y,s,c)=>at(x,y,s,()=>{g.beginPath();g.moveTo(0,40);g.bezierCurveTo(-90,-20,-45,-85,0,-35);g.bezierCurveTo(45,-85,90,-20,0,40);g.fillStyle=c;g.fill();g.lineWidth=9;g.strokeStyle=K;g.stroke()});
-const bubble=(x,y,s,txt,z,c='#fff',f=K)=>at(x,y,s,()=>{g.font=`700 ${z}px Poppins`;const w=g.measureText(txt).width/2+45;R(-w,-75,2*w,150,c,50,10);T(txt,0,6,z,f)});
 function chair(x,y,s){at(x,y,s,()=>{R(-95,-260,190,170,'#4f78c9',20,9);R(-105,-110,210,36,'#3d5ea3',12,9);R(-85,-76,16,76,'#8a8fa8',0,6);R(69,-76,16,76,'#8a8fa8',0,6)})}
 function airport(t,night=1){bg(night?'#3b4a78':'#8fc3e8','#8b93ad',1400);R(90,620,900,470,night?'#171c3d':'#bfe3ff',16,12);g.save();g.beginPath();g.roundRect(98,628,884,454,12);g.clip();if(night)stars(26,t,1080);plane(200+(t*60)%900,960,.5);g.restore();S(12,K,390,620,390,1090);S(12,K,690,620,690,1090)}
 function plane(x,y,s,f){at(x,y,s,()=>{P('#d8433f',9,-300,-60,-380,-210,-300,-210,-190,-70);R(-330,-90,690,180,'#fff',90,10);for(let i=0;i<5;i++)if(!(f&&i==3))C(-190+i*95,-15,26,'#8fd8ff',7);if(f)f();P('#c9cfe2',9,-60,40,90,40,-60,210,-130,210)})}

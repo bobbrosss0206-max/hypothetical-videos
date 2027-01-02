@@ -57,3 +57,12 @@ function bed(x,y,t,sleep,col='#6c8cf0'){R(x-400,y-260,40,300,'#8a5636',12,9);R(x
 function car(x,y,col,d,t){at(x,y,1,()=>{g.scale(d,1);R(-60,-105,150,80,col,30,8);R(-125,-60,250,75,col,24,8);R(-40,-90,50,38,'#cfe8ff',8,5);R(20,-90,50,38,'#cfe8ff',8,5);C(-70,18,27,'#3a3550',8);C(70,18,27,'#3a3550',8);C(120,-28,12,'#fff3a8',5)})}
 function build(x,y,w,h,col,lit){R(x,y-h,w,h+10,col);for(let a=0;a<Math.floor(w/70);a++)for(let b=0;b<Math.floor(h/95);b++)R(x+22+a*70,y-h+30+b*95,38,54,lit(a,b)?'#ffd566':'#2c2750',6)}
 const rays=(x,y,c1,t)=>{for(let i=0;i<12;i++){const a=i*PI/6+t*.25;P(c1,0,x,y,x+cos(a)*1900,y+sin(a)*1900,x+cos(a+.26)*1900,y+sin(a+.26)*1900)}};
+
+// dir 1 faces right; origin is the ground under the middle of the snail
+function snail(x,y,s,o,t){at(x,y,s,()=>{g.scale(o.dir||1,1);const b=o.col||'#b9d86a',w=Math.sin(t*6)*5;
+ P(b,9,-150-w,0,-120,-34,60,-40,92,-120,140,-130,165,-95,150,-20,135+w,0);
+ for(const e of[104,142]){const ty=-196+Math.sin(t*3+e)*4;S(20,K,e,-118,e+6,ty);S(9,b,e,-118,e+6,ty);C(e+6,ty-8,22,'#fff',7);C(e+12,ty-7,o.eyes=='wide'?6:9,K);if(o.evil)S(9,K,e-18,ty-34+(e>120?0:0),e+28,ty-20)}
+ g.lineWidth=7;g.strokeStyle=K;g.beginPath();if(o.sad)g.arc(140,-48,13,Math.PI+.3,-.3);else g.arc(138,-68,14,.2,2.6);g.stroke();
+ C(-28,-98,88,o.shell||'#d9793f',9);g.lineWidth=12;g.strokeStyle=K;g.beginPath();for(let a=0;a<14;a+=.2){const r=6+a*4.6;g[a?'lineTo':'moveTo'](-28+Math.cos(a)*r,-98+Math.sin(a)*r)}g.stroke()})}
+const heart=(x,y,s,c)=>at(x,y,s,()=>{g.beginPath();g.moveTo(0,40);g.bezierCurveTo(-90,-20,-45,-85,0,-35);g.bezierCurveTo(45,-85,90,-20,0,40);g.fillStyle=c;g.fill();g.lineWidth=9;g.strokeStyle=K;g.stroke()});
+const bubble=(x,y,s,txt,z,c='#fff',f=K)=>at(x,y,s,()=>{g.font=`700 ${z}px Poppins`;const w=g.measureText(txt).width/2+45;R(-w,-75,2*w,150,c,50,10);T(txt,0,6,z,f)});
